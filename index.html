@@ -60,6 +60,21 @@
       color: #666;
     }
 
+    .skills {
+      margin-bottom: 25px;
+    }
+
+    .skills h3 {
+      margin-bottom: 10px;
+      color: #333;
+      font-size: 18px;
+    }
+
+    .skills p {
+      font-size: 15px;
+      color: #666;
+    }
+
     .profile-link {
       display: block;
       margin-bottom: 15px;
@@ -92,27 +107,35 @@
     }
 
     .project {
-      margin-bottom: 30px;
+      margin-bottom: 35px;
     }
 
     .project-title {
-      display: inline-block;
-      margin-bottom: 15px;
-      font-size: 17px;
+      font-size: 19px;
       color: #3498db;
-      text-decoration: none;
+      margin-bottom: 8px;
     }
 
-    .project-title:hover {
-      text-decoration: underline;
+    .project-subtitle {
+      font-size: 14px;
+      color: #888;
+      margin-bottom: 12px;
+    }
+
+    .project-description {
+      font-size: 15px;
+      color: #555;
+      margin-bottom: 16px;
     }
 
     .project img {
       width: 100%;
       max-width: 700px;
-      height: auto;
+      height: 280px;
+      object-fit: cover;
       display: block;
-      margin-bottom: 28px;
+      margin-bottom: 20px;
+      background: #eee;
     }
 
     .project-divider {
@@ -154,22 +177,38 @@
       <h1>Alice Shi</h1>
 
       <div class="profile-photo">
-        <!-- Replace profile.jpg with your own photo -->
         <img src="profile.jpg" alt="Alice Shi">
       </div>
 
       <p class="description">
-        Master of Management in Analytics student at McGill University.
+        Master of Management in Analytics student at McGill University
+        with a Bachelor of Science in Statistics.
       </p>
 
       <p class="description">
-        Interested in data analytics, artificial intelligence,
-        machine learning, and technology consulting.
+        I am interested in data analytics, artificial intelligence,
+        machine learning, and technology consulting. I enjoy using data
+        to solve business problems and turn analytical findings into
+        actionable recommendations.
       </p>
+
+      <div class="skills">
+        <h3>Technical Skills</h3>
+        <p>
+          Python · R · SQL · Excel · Power BI · Tableau · Java · HTML · Figma
+        </p>
+      </div>
+
+      <div class="skills">
+        <h3>Languages</h3>
+        <p>
+          English · French · Chinese
+        </p>
+      </div>
 
       <a
         class="profile-link"
-        href="YOUR_LINKEDIN_URL"
+        href="https://www.linkedin.com/in/alice-shi-83b391345/"
         target="_blank"
       >
         View My LinkedIn Profile
@@ -191,61 +230,135 @@
       <h2>Portfolio</h2>
       <hr class="section-line">
 
-      <h3 class="category">Data Analytics & AI Projects</h3>
+      <h3 class="category">Professional Experience</h3>
 
-      <!-- PROJECT 1 -->
+      <!-- EXPERIENCE 1 -->
       <div class="project">
 
-        <a
-          class="project-title"
-          href="#"
-        >
-          AI Object Detection Web App
-        </a>
+        <h3 class="project-title">
+          Sales Data Analyst — Mievic
+        </h3>
+
+        <p class="project-subtitle">
+          Montreal, Canada · May 2024 – September 2024
+        </p>
+
+        <p class="project-description">
+          Analyzed customer purchasing behavior and demographic data using
+          Python to improve merchandise organization and customer targeting.
+          The resulting recommendations contributed to a 5% increase in store
+          sales and a 5% increase in customer visits.
+        </p>
+
+        <p class="project-description">
+          Conducted customer segmentation and market research to support
+          promotional and pricing strategies, contributing to an 8% increase
+          in sales and customer engagement.
+        </p>
 
         <img
           src="project1.jpg"
-          alt="AI Object Detection Project"
+          alt="Mievic Sales Data Analytics"
         >
 
       </div>
 
       <hr class="project-divider">
 
-      <!-- PROJECT 2 -->
+      <!-- EXPERIENCE 2 -->
       <div class="project">
 
-        <a
-          class="project-title"
-          href="#"
-        >
-          Electricity Trading Prediction Model
-        </a>
+        <h3 class="project-title">
+          Data Analyst — Ebovir Biotechnologie
+        </h3>
+
+        <p class="project-subtitle">
+          Laval, Canada · June 2025 – August 2025
+        </p>
+
+        <p class="project-description">
+          Developed and tested AI model prompts for large-scale datasets
+          to improve the efficiency and accuracy of data-driven workflows.
+          Conducted iterative testing of AI outputs and refined evaluation
+          methods to improve model reliability.
+        </p>
+
+        <p class="project-description">
+          Collaborated with stakeholders to understand business requirements,
+          pain points, and data processes in order to align analytical
+          solutions with business objectives.
+        </p>
 
         <img
           src="project2.jpg"
-          alt="Electricity Trading Prediction Project"
+          alt="AI and Data Analytics Project"
         >
 
       </div>
 
       <hr class="project-divider">
 
-      <!-- PROJECT 3 -->
+      <!-- EXPERIENCE 3 -->
       <div class="project">
 
-        <a
-          class="project-title"
-          href="#"
-        >
-          Machine Learning & Survival Analysis
-        </a>
+        <h3 class="project-title">
+          Data Analyst — Ebovir Biotechnologie
+        </h3>
+
+        <p class="project-subtitle">
+          Laval, Canada · June 2024 – August 2024
+        </p>
+
+        <p class="project-description">
+          Performed customer segmentation and profile analysis to design
+          targeted marketing campaigns, contributing to a 10% increase in
+          customer engagement and sales.
+        </p>
+
+        <p class="project-description">
+          Conducted bioinformatics analysis in R, including data preprocessing,
+          statistical modeling, and visualization of biological datasets.
+        </p>
 
         <img
           src="project3.jpg"
-          alt="Machine Learning Project"
+          alt="Bioinformatics and Data Analysis"
         >
 
+      </div>
+
+      <hr class="project-divider">
+
+      <!-- EDUCATION -->
+      <h3 class="category">Education</h3>
+
+      <div class="project">
+        <h3 class="project-title">
+          Master of Management in Analytics
+        </h3>
+
+        <p class="project-subtitle">
+          McGill University · July 2026 – Present
+        </p>
+
+        <p class="project-description">
+          Graduate studies focused on analytics, data-driven decision making,
+          artificial intelligence, and business strategy.
+        </p>
+      </div>
+
+      <div class="project">
+        <h3 class="project-title">
+          Bachelor of Science — Major in Statistics
+        </h3>
+
+        <p class="project-subtitle">
+          McGill University · August 2023 – June 2026
+        </p>
+
+        <p class="project-description">
+          Completed a Statistics degree with a CGPA of 3.58/4.0.
+        </p>
       </div>
 
     </main>
