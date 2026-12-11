@@ -78,7 +78,7 @@
       object-fit: cover;
       object-position: center 25%;
       justify-self: end;
-      border-radius: 22px;
+      border-radius: 20px;
       background: var(--soft);
     }
     .socials { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 26px; }
@@ -114,12 +114,11 @@
     .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
     .tags span { background: var(--soft); border-radius: 6px; padding: 5px 11px; }
     .language-note { color: var(--muted); font-size: 14px; margin-top: 14px; margin-bottom: 0; }
-    .bottom-home { margin-top: 40px; }
-    @media (max-width: 700px) {
+@media (max-width: 700px) {
       .header-inner { min-height: 68px; }
       .home { min-height: calc(100svh - 69px); padding-top: 32px; }
       .introduction { grid-template-columns: 1fr; gap: 28px; }
-      .portrait { grid-row: 1; justify-self: start; width: 150px; aspect-ratio: 1; border-radius: 50%; }
+      .portrait { grid-row: 1; justify-self: start; width: 150px; aspect-ratio: 1; border-radius: 20px; }
       .home-menu { margin-top: 32px; gap: 10px; }
       .home-menu .button { min-width: 0; padding-inline: 18px; }
       .detail { padding-top: 32px; }
@@ -171,29 +170,14 @@ body { background: #FAF8F5; }
   position: relative;
   justify-self: end;
   width: min(100%, 290px);
-  margin: 0 8px 0 0;
-}
-.portrait-scene::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 36px;
-  border-radius: 150px 150px 16px 16px;
-  background: #A3968D;
-  transform: rotate(6deg) translateX(8px);
+  margin: 0;
 }
 .portrait {
   position: relative;
   z-index: 1;
-  border: 6px solid #FFFFFF;
-  border-radius: 150px 150px 16px 16px;
+  border: 1px solid #DFDACF;
+  border-radius: 20px;
   background: #FFFFFF;
-}
-.portrait-scene figcaption {
-  position: relative;
-  margin-top: 14px;
-  color: #4D403A;
-  text-align: center;
-  font: italic 16px/1.4 Georgia, serif;
 }
 .socials a {
   color: #4D403A;
@@ -241,10 +225,8 @@ body { background: #FAF8F5; }
   .header-note { font-size: 12px; }
   .introduction { gap: 30px; }
   .portrait-scene { grid-row: 1; justify-self: start; width: 150px; margin: 0 0 6px; }
-  .portrait { width: 100%; aspect-ratio: 4 / 5; border-radius: 100px 100px 12px 12px; }
-  .portrait-scene::before { inset-block-end: 0; border-radius: 100px 100px 12px 12px; }
-  .portrait-scene figcaption { display: none; }
-  .home-menu { gap: 10px; margin-top: 30px; }
+  .portrait { width: 100%; aspect-ratio: 4 / 5; border-radius: 20px; }
+.home-menu { gap: 10px; margin-top: 30px; }
   .home-menu .button { padding: 16px 10px; font-size: 14px; }
   .nav-caption { display: none; }
   .nav-icon { margin-bottom: 3px; }
@@ -258,7 +240,6 @@ body { background: #FAF8F5; }
 /* Updated introduction and contact buttons. */
 .introduction { grid-template-columns: minmax(0, 1fr) 260px; }
 .tagline { white-space: nowrap; }
-.portrait-scene::before { inset: 0; }
 .socials { gap: 12px; }
 .socials a {
   display: inline-flex;
@@ -280,8 +261,7 @@ body { background: #FAF8F5; }
 @media (max-width: 900px) {
   .introduction { grid-template-columns: 1fr; gap: 32px; }
   .portrait-scene { grid-row: 1; justify-self: start; width: 150px; margin: 0 0 6px; }
-  .portrait { width: 100%; aspect-ratio: 4 / 5; border-radius: 100px 100px 12px 12px; }
-  .portrait-scene::before { border-radius: 100px 100px 12px 12px; }
+  .portrait { width: 100%; aspect-ratio: 4 / 5; border-radius: 20px; }
 }
 @media (max-width: 550px) { .tagline { white-space: normal; } }
 @media (prefers-reduced-motion: reduce) { .socials a { transition: none; } }
@@ -347,7 +327,6 @@ body { background: #FAF8F5; }
           </article>
         </li>
       </ol>
-      <a class="button bottom-home" href="#home">Home</a>
     </section>
 
     <section class="view detail" id="education" aria-labelledby="education-title" hidden>
@@ -384,7 +363,6 @@ body { background: #FAF8F5; }
           </li>
         </ol>
       </div>
-      <a class="button bottom-home" href="#home">Home</a>
     </section>
 
     <section class="view detail" id="skills" aria-labelledby="skills-title" hidden>
@@ -420,7 +398,6 @@ body { background: #FAF8F5; }
           <p class="language-note">Full professional proficiency</p>
         </article>
       </div>
-      <a class="button bottom-home" href="#home">Home</a>
     </section>
   </main>
 
