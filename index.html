@@ -2,343 +2,386 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Alice Shi Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+        content="Alice Shi — McGill analytics student, Statistics graduate, and data analyst.">
+  <title>Alice Shi | Portfolio</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    :root {
+      --text: #262626;
+      --muted: #626262;
+      --accent: #315f91;
+      --border: #e5e5e5;
+      --soft: #f6f8fa;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
     }
 
     body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: white;
-      color: #444;
-      line-height: 1.6;
+      margin: 0;
+      background: #fff;
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont,
+                   "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    a { color: var(--accent); }
+
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 5px;
     }
 
     .container {
-      max-width: 1150px;
-      margin: 0 auto;
-      padding: 45px 25px;
-      display: grid;
-      grid-template-columns: 320px 1fr;
-      gap: 70px;
+      width: min(100% - 48px, 1000px);
+      margin-inline: auto;
     }
 
-    /* LEFT SIDE */
-    .profile {
-      padding-top: 10px;
+    header {
+      border-bottom: 1px solid var(--border);
+      background: white;
     }
 
-    .profile h1 {
-      font-size: 30px;
-      color: #3498db;
-      margin-bottom: 45px;
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-block: 22px;
     }
 
-    .profile-photo {
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      overflow: hidden;
-      background: #eee;
-      margin-bottom: 35px;
-    }
-
-    .profile-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .description {
-      margin-bottom: 22px;
-      font-size: 16px;
-      color: #666;
-    }
-
-    .skills {
-      margin-bottom: 25px;
-    }
-
-    .skills h3 {
-      margin-bottom: 10px;
-      color: #333;
+    .name {
       font-size: 18px;
-    }
-
-    .skills p {
-      font-size: 15px;
-      color: #666;
-    }
-
-    .profile-link {
-      display: block;
-      margin-bottom: 15px;
-      color: #3498db;
+      font-weight: 650;
+      color: var(--text);
       text-decoration: none;
-      font-size: 16px;
     }
 
-    .profile-link:hover {
-      text-decoration: underline;
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
     }
 
-    /* RIGHT SIDE */
-    .portfolio h2 {
-      font-size: 28px;
-      color: #333;
-      margin-bottom: 15px;
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
     }
 
-    .section-line {
-      border: none;
-      border-top: 1px solid #ddd;
-      margin-bottom: 20px;
+    nav a:hover { color: var(--accent); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      align-items: center;
+      gap: 64px;
+      padding-block: 88px;
     }
 
-    .category {
-      font-size: 21px;
-      margin-bottom: 20px;
-      color: #333;
+    .eyebrow {
+      color: var(--accent);
+      font-weight: 600;
+      margin: 0 0 12px;
     }
 
-    .project {
-      margin-bottom: 35px;
+    h1 {
+      font-size: clamp(36px, 5vw, 58px);
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+      margin: 0 0 24px;
     }
 
-    .project-title {
-      font-size: 19px;
-      color: #3498db;
-      margin-bottom: 8px;
-    }
-
-    .project-subtitle {
-      font-size: 14px;
-      color: #888;
-      margin-bottom: 12px;
-    }
-
-    .project-description {
-      font-size: 15px;
-      color: #555;
-      margin-bottom: 16px;
-    }
-
-    .project-divider {
-      border: none;
-      border-top: 1px solid #ddd;
+    .intro {
+      font-size: 20px;
+      color: var(--muted);
       margin-bottom: 28px;
     }
 
-    /* MOBILE */
-    @media (max-width: 760px) {
-      .container {
+    .portrait {
+      display: block;
+      width: 100%;
+      max-width: 360px;
+      justify-self: end;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center 25%;
+      border-radius: 24px;
+      background: var(--soft);
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 11px 18px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      color: var(--text);
+      transition: background-color 180ms ease,
+                  border-color 180ms ease;
+    }
+
+    .button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+
+    .button:hover {
+      background: var(--soft);
+      border-color: var(--accent);
+    }
+
+    .button.primary:hover { background: #24496f; }
+
+    section {
+      padding-block: 56px;
+      border-top: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px;
+    }
+
+    h3 {
+      font-size: 18px;
+      margin: 0 0 4px;
+    }
+
+    p { margin: 0 0 16px; }
+
+    .about-text { max-width: 720px; }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .skills span {
+      padding: 5px 12px;
+      background: var(--soft);
+      border-radius: 6px;
+    }
+
+    .entry { padding-block: 20px; }
+
+    .entry + .entry {
+      border-top: 1px solid var(--border);
+    }
+
+    .meta {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    footer {
+      padding-block: 28px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 700px) {
+      .hero {
         grid-template-columns: 1fr;
-        gap: 45px;
+        gap: 36px;
+        padding-block: 48px;
       }
 
-      .profile {
-        text-align: center;
+      .portrait {
+        justify-self: start;
+        max-width: 320px;
       }
 
-      .profile-photo {
-        margin-left: auto;
-        margin-right: auto;
-      }
+      nav { gap: 16px; }
 
-      .portfolio {
-        width: 100%;
-      }
+      section { padding-block: 40px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .button { transition: none; }
     }
   </style>
 </head>
 
-<body>
+<body id="top">
+  <header>
+    <div class="container navigation">
+      <a class="name" href="#top">Alice Shi</a>
 
-  <div class="container">
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-    <!-- LEFT PROFILE SECTION -->
-    <aside class="profile">
+  <main class="container">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Hi, I'm Alice Shi.</p>
 
-      <h1>Alice Shi</h1>
+        <h1>Turning data into clear, practical insights.</h1>
 
-      <div class="profile-photo">
-        <img src="profile.png" alt="Alice Shi">
+        <p class="intro">
+          Master of Management in Analytics student at McGill University,
+          with a background in Statistics and experience in retail
+          and biotechnology analytics.
+        </p>
+
+        <div class="buttons">
+          <a class="button primary" href="#experience">
+            Explore my experience
+          </a>
+          <a class="button" href="#contact">Get in touch</a>
+        </div>
       </div>
 
-      <p class="description">
-        Master of Management in Analytics student at McGill University
-        with a Bachelor of Science in Statistics.
+      <img class="portrait" src="profile.png"
+           alt="Portrait of Alice Shi">
+    </div>
+
+    <section id="about">
+      <h2>A little about me</h2>
+
+      <div class="about-text">
+        <p>
+          I enjoy using Python, R, and SQL to uncover patterns,
+          automate reporting, and turn data into practical business
+          insights. My experience spans customer analytics,
+          biological data, and AI-assisted reporting workflows.
+        </p>
+
+        <p>
+          I also love exploring the creative side of things through
+          graphic design and visual storytelling. Outside of my
+          studies and work, you'll find me playing badminton or
+          tennis, or creating art.
+        </p>
+      </div>
+
+      <div class="skills" aria-label="Selected technical skills">
+        <span>Python</span>
+        <span>R</span>
+        <span>SQL</span>
+        <span>Excel</span>
+        <span>Power BI</span>
+        <span>Tableau</span>
+        <span>Figma</span>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+
+      <article class="entry">
+        <h3>Data Analyst · Ebovir Biotechnologie</h3>
+        <p class="meta">Laval, Canada · June–August 2025</p>
+        <p>
+          Automated daily PDF dashboards and built a Python pipeline
+          using Pandas and a local Qwen3 model to standardize disease
+          and drug names across datasets.
+        </p>
+      </article>
+
+      <article class="entry">
+        <h3>Graphic Designer &amp; Social Media Coordinator</h3>
+        <p class="meta">
+          McGill Chinese Students' Society · September 2024–January 2025
+        </p>
+        <p>
+          Designed social media content and promotional materials,
+          collaborating with event organizers to support student
+          engagement and community events.
+        </p>
+      </article>
+
+      <article class="entry">
+        <h3>Sales Data Analyst · Mievic</h3>
+        <p class="meta">Montreal, Canada · May–September 2024</p>
+        <p>
+          Analyzed purchasing behavior, customer segments, and market
+          trends to inform merchandise placement, pricing,
+          and targeted promotions.
+        </p>
+      </article>
+
+      <article class="entry">
+        <h3>Data Analyst · Ebovir Biotechnologie</h3>
+        <p class="meta">Laval, Canada · June–August 2024</p>
+        <p>
+          Used customer segmentation to support targeted marketing
+          and conducted bioinformatics analyses in R.
+        </p>
+      </article>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+
+      <article class="entry">
+        <h3>Master of Management in Analytics</h3>
+        <p class="meta">McGill University · July 2026–Present</p>
+        <p>CGPA: 4.0/4.0 · $12,000 Entrance Scholarship</p>
+      </article>
+
+      <article class="entry">
+        <h3>Bachelor of Science · Major in Statistics</h3>
+        <p class="meta">McGill University · August 2023–June 2026</p>
+        <p>CGPA: 3.58/4.0</p>
+      </article>
+    </section>
+
+    <!-- Selected work will be added here when projects are ready. -->
+
+    <section id="contact">
+      <h2>Let's connect</h2>
+      <p>
+        Interested in working together or chatting about analytics
+        and design? I'd love to hear from you.
       </p>
 
-      <p class="description">
-        I am interested in data analytics, artificial intelligence,
-        machine learning, and technology consulting. I enjoy using data
-        to solve business problems and turn analytical findings into
-        actionable recommendations.
-      </p>
-
-      <div class="skills">
-        <h3>Technical Skills</h3>
-        <p>
-          Python · R · SQL · Excel · Power BI · Tableau · Java · HTML · Figma
-        </p>
+      <div class="contact-links">
+        <a href="mailto:alice.shi5667@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/alice-shi-83b391345/">
+          LinkedIn
+        </a>
+        <a href="https://github.com/AliceJNShi">GitHub</a>
       </div>
+    </section>
+  </main>
 
-      <div class="skills">
-        <h3>Languages</h3>
-        <p>
-          English · French · Chinese
-        </p>
-      </div>
-
-      <a
-        class="profile-link"
-        href="https://www.linkedin.com/in/alice-shi-83b391345/"
-        target="_blank"
-      >
-        View My LinkedIn Profile
-      </a>
-
-      <a
-        class="profile-link"
-        href="https://github.com/AliceJNShi"
-        target="_blank"
-      >
-        View My GitHub Profile
-      </a>
-
-    </aside>
-
-    <!-- RIGHT PORTFOLIO SECTION -->
-    <main class="portfolio">
-
-      <h2>Portfolio</h2>
-      <hr class="section-line">
-
-      <h3 class="category">Professional Experience</h3>
-
-      <!-- EXPERIENCE 1 -->
-      <div class="project">
-
-        <h3 class="project-title">
-          Sales Data Analyst — Mievic
-        </h3>
-
-        <p class="project-subtitle">
-          Montreal, Canada · May 2024 – September 2024
-        </p>
-
-        <p class="project-description">
-          Analyzed customer purchasing behavior and demographic data using
-          Python to improve merchandise organization and customer targeting.
-          The resulting recommendations contributed to a 5% increase in store
-          sales and a 5% increase in customer visits.
-        </p>
-
-        <p class="project-description">
-          Conducted customer segmentation and market research to support
-          promotional and pricing strategies, contributing to an 8% increase
-          in sales and customer engagement.
-        </p>
-
-      </div>
-
-      <hr class="project-divider">
-
-      <!-- EXPERIENCE 2 -->
-      <div class="project">
-
-        <h3 class="project-title">
-          Data Analyst — Ebovir Biotechnologie
-        </h3>
-
-        <p class="project-subtitle">
-          Laval, Canada · June 2025 – August 2025
-        </p>
-
-        <p class="project-description">
-          Developed and tested AI model prompts for large-scale datasets
-          to improve the efficiency and accuracy of data-driven workflows.
-          Conducted iterative testing of AI outputs and refined evaluation
-          methods to improve model reliability.
-        </p>
-
-        <p class="project-description">
-          Collaborated with stakeholders to understand business requirements,
-          pain points, and data processes in order to align analytical
-          solutions with business objectives.
-        </p>
-
-      </div>
-
-      <hr class="project-divider">
-
-      <!-- EXPERIENCE 3 -->
-      <div class="project">
-
-        <h3 class="project-title">
-          Data Analyst — Ebovir Biotechnologie
-        </h3>
-
-        <p class="project-subtitle">
-          Laval, Canada · June 2024 – August 2024
-        </p>
-
-        <p class="project-description">
-          Performed customer segmentation and profile analysis to design
-          targeted marketing campaigns, contributing to a 10% increase in
-          customer engagement and sales.
-        </p>
-
-        <p class="project-description">
-          Conducted bioinformatics analysis in R, including data preprocessing,
-          statistical modeling, and visualization of biological datasets.
-        </p>
-
-      </div>
-
-      <hr class="project-divider">
-
-      <!-- EDUCATION -->
-      <h3 class="category">Education</h3>
-
-      <div class="project">
-        <h3 class="project-title">
-          Master of Management in Analytics
-        </h3>
-
-        <p class="project-subtitle">
-          McGill University · July 2026 – Present
-        </p>
-
-        <p class="project-description">
-          Graduate studies focused on analytics, data-driven decision making,
-          artificial intelligence, and business strategy.
-        </p>
-      </div>
-
-      <div class="project">
-        <h3 class="project-title">
-          Bachelor of Science — Major in Statistics
-        </h3>
-
-        <p class="project-subtitle">
-          McGill University · August 2023 – June 2026
-        </p>
-
-        <p class="project-description">
-          Completed a Statistics degree with a CGPA of 3.58/4.0.
-        </p>
-      </div>
-
-    </main>
-
-  </div>
-
+  <footer>
+    <div class="container">© 2026 Alice Shi</div>
+  </footer>
 </body>
 </html>
